@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDownRight, ArrowUpRight, Pencil, Trash2 } from "lucide-react";
 import { useEffect, useState, type ComponentProps, type ReactNode } from "react";
 
+import { InstallApp } from "@/components/budget/install-app";
 import { EntryForm } from "@/components/budget/entry-form";
 import { TargetDialog } from "@/components/budget/target-dialog";
 import { Button } from "@/components/ui/button";
@@ -124,7 +125,7 @@ function Index() {
   return (
     <div className="min-h-screen bg-background">
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-        <header className="mb-8 flex items-end justify-between gap-4">
+        <header className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div className="min-w-0">
             <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground">
               {monthName}
@@ -133,6 +134,7 @@ function Index() {
               Budget Tracker
             </h1>
           </div>
+          <InstallApp />
         </header>
 
         <div className="grid gap-5 lg:grid-cols-5">

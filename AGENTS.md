@@ -50,3 +50,5 @@ Common findings:
 
 - Money rules live as pure functions in `src/lib/budget.ts` with tests in `src/test/budget.test.ts`; components never recompute them inline. Why: one tested place for what the app computes.
 - Budget data is read and written only through `src/hooks/use-budget.ts`, which keeps it in the browser's localStorage. Why: Lovable Cloud is not enabled; swapping storage later touches one file.
+
+- Browser installation uses manifest-only support with no app-shell service worker. Why: home-screen access is requested, not offline caching, and previews must stay fresh.
